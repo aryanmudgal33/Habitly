@@ -1,0 +1,257 @@
+:root {
+    --navy: #0B1F3A;
+    --teal: #14B8A6;
+    --background: #F8FAFC;
+    --card: #FFFFFF;
+    --text: #0B1F3A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --shadow: 0 6px 20px rgba(11, 31, 58, 0.08);
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.site-header {
+    background: var(--navy);
+    color: white;
+    padding: 28px 20px;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+h1, h2, p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+.tagline,
+#today-date {
+    margin-bottom: 6px;
+    color: #D7E2EF;
+}
+
+.theme-button {
+    background: transparent;
+    color: white;
+    border: 1px solid #7890AA;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.container {
+    width: min(1100px, calc(100% - 32px));
+    margin: 32px auto;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.summary-card,
+.habit-card,
+.chart-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.summary-card {
+    padding: 22px;
+}
+
+.summary-card p {
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.summary-card h2 {
+    margin-bottom: 0;
+    font-size: 1.8rem;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2,
+.chart-section h2 {
+    margin-bottom: 6px;
+}
+
+.section-heading p,
+.section-description {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+.habit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.habit-card {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.habit-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--teal);
+}
+
+.habit-info h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+}
+
+.habit-info p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.complete-button {
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--teal);
+    color: #062B2A;
+    padding: 10px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.complete-button:hover {
+    background: #0D9488;
+    transform: translateY(-1px);
+}
+
+.complete-button.completed {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.chart-section {
+    margin-top: 36px;
+    padding: 24px;
+}
+
+.weekly-chart {
+    min-height: 190px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.chart-day {
+    height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.chart-bar-track {
+    width: 100%;
+    height: 135px;
+    display: flex;
+    align-items: end;
+    background: rgba(100, 116, 139, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.chart-bar {
+    width: 100%;
+    background: var(--teal);
+    border-radius: 8px 8px 0 0;
+    min-height: 3px;
+}
+
+footer {
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+body.dark {
+    --background: #0F172A;
+    --card: #1E293B;
+    --text: #E2E8F0;
+    --muted: #A8B5C7;
+    --border: #334155;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+body.dark .complete-button.completed {
+    background: #064E3B;
+    color: #A7F3D0;
+}
+
+@media (max-width: 768px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .habit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        width: calc(100% - 24px);
+    }
+
+    .habit-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .weekly-chart {
+        gap: 6px;
+    }
+}
